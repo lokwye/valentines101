@@ -1,0 +1,1585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Valentine</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Georgia', serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #fff0f5 0%, #ffe4e1 100%);
+            color: #5a3d3d;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* Daisy and Carnation Background */
+        .flower-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        
+        .daisy-bg, .carnation-bg {
+            position: absolute;
+            font-size: 40px;
+            opacity: 0.3;
+            animation: float 25s infinite linear;
+        }
+        
+        .daisy-bg {
+            color: #ffffff;
+            text-shadow: 0 0 8px #ffccd5;
+        }
+        
+        .carnation-bg {
+            color: #ff99aa;
+            text-shadow: 0 0 8px #ff6699;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); }
+            100% { transform: translateY(-100px) rotate(360deg); }
+        }
+        
+        /* Page container */
+        .page {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        /* First page is visible by default */
+        #page1 {
+            display: flex;
+        }
+        
+        /* Second page is hidden by default */
+        #page2 {
+            display: none;
+        }
+        
+        /* Title styling */
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 30px;
+            text-align: center;
+            color: #8b0000;
+            font-family: 'Times New Roman', serif;
+            position: relative;
+            padding-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(255, 182, 193, 0.3);
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px 40px;
+            border-radius: 20px;
+            border: 4px solid #ffb6c1;
+            box-shadow: 0 8px 20px rgba(255, 105, 180, 0.3);
+        }
+        
+        h2 {
+            font-size: 2.2rem;
+            margin-bottom: 40px;
+            text-align: center;
+            color: #ff1493;
+            font-family: 'Times New Roman', serif;
+            text-shadow: 1px 1px 2px rgba(255, 182, 193, 0.3);
+            background: rgba(255, 255, 255, 0.9);
+            padding: 15px 30px;
+            border-radius: 15px;
+            border: 3px solid #ffb6c1;
+            box-shadow: 0 6px 15px rgba(255, 105, 180, 0.2);
+        }
+        
+        /* Button container */
+        .buttons-container {
+            display: flex;
+            gap: 30px;
+            margin-top: 20px;
+            position: relative;
+            min-height: 100px;
+            width: 100%;
+            max-width: 600px;
+            justify-content: center;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 15px;
+            border: 3px dashed #ffb6c1;
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.2);
+        }
+        
+        /* Yes button styling */
+        #yesBtn {
+            background: linear-gradient(145deg, #ff1493, #ff69b4);
+            color: white;
+            border: none;
+            padding: 18px 45px;
+            font-size: 1.8rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Georgia', serif;
+            position: relative;
+            box-shadow: 0 6px 20px rgba(255, 20, 147, 0.4);
+            transition: all 0.3s ease;
+            border: 3px solid white;
+        }
+        
+        #yesBtn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 20, 147, 0.6);
+        }
+        
+        /* No button styling */
+        #noBtn {
+            background: linear-gradient(145deg, #8b0000, #a30000);
+            color: white;
+            border: none;
+            padding: 18px 45px;
+            font-size: 1.8rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Georgia', serif;
+            position: relative;
+            box-shadow: 0 6px 20px rgba(139, 0, 0, 0.4);
+            transition: all 0.3s ease;
+            border: 3px solid white;
+        }
+        
+        /* Text styling */
+        .question-text {
+            font-size: 1.8rem;
+            margin-bottom: 40px;
+            text-align: center;
+            max-width: 800px;
+            line-height: 1.6;
+            color: #8b4513;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 25px;
+            border-radius: 15px;
+            border: 3px solid #ffb6c1;
+            box-shadow: 0 8px 20px rgba(255, 105, 180, 0.2);
+        }
+        
+        /* Letter page styling */
+        .letter-container {
+            background-color: rgba(255, 255, 255, 0.95);
+            border: 4px solid #ffb6c1;
+            border-radius: 15px;
+            padding: 30px;
+            max-width: 800px;
+            width: 90%;
+            margin-top: 20px;
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* LETTER DISPLAY */
+        #loveLetter {
+            width: 100%;
+            min-height: 250px;
+            padding: 20px;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #8b4513;
+            font-family: 'Georgia', serif;
+            white-space: pre-line;
+            background: linear-gradient(to right, #fffafa, #fff0f5);
+            border-radius: 10px;
+            border: 3px solid #ffc0cb;
+        }
+        
+        .letter-instructions {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            color: #ff1493;
+            text-align: center;
+            font-style: italic;
+            text-shadow: 1px 1px 2px rgba(255, 182, 193, 0.3);
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px;
+            border-radius: 10px;
+            border: 3px dashed #ffb6c1;
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.2);
+        }
+        
+        .back-button {
+            background: linear-gradient(145deg, #ff1493, #ff69b4);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 30px;
+            font-family: 'Georgia', serif;
+            box-shadow: 0 4px 15px rgba(255, 20, 147, 0.4);
+            transition: all 0.3s ease;
+            border: 2px solid white;
+        }
+        
+        .back-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 20, 147, 0.6);
+        }
+        
+        /* DAISY & CARNATION GARDEN ENVIRONMENT */
+        .garden-scene {
+            width: 100%;
+            max-width: 800px;
+            height: 450px;
+            margin: 25px auto;
+            position: relative;
+            background: linear-gradient(to bottom, #87CEEB 0%, #B0E2FF 100%);
+            border: 8px solid #2E8B57;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            perspective: 1000px;
+        }
+        
+        /* Animated Sky */
+        .garden-sky {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 60%;
+            background: linear-gradient(to bottom, #87CEEB, #B0E2FF);
+            overflow: hidden;
+        }
+        
+        .animated-sun {
+            position: absolute;
+            top: 30px;
+            right: 50px;
+            width: 70px;
+            height: 70px;
+            background: radial-gradient(circle at 30% 30%, #FFD700, #FFA500);
+            border-radius: 50%;
+            box-shadow: 0 0 60px #FFD700;
+            animation: sunPulse 4s infinite alternate;
+        }
+        
+        @keyframes sunPulse {
+            0% { transform: scale(1); box-shadow: 0 0 50px #FFD700; }
+            100% { transform: scale(1.05); box-shadow: 0 0 80px #FFA500; }
+        }
+        
+        .animated-cloud {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50px;
+            filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.1));
+            animation: cloudFloat 30s infinite linear;
+        }
+        
+        .cloud-one {
+            width: 120px;
+            height: 60px;
+            top: 40px;
+            left: -150px;
+            animation-delay: 0s;
+        }
+        
+        .cloud-two {
+            width: 150px;
+            height: 70px;
+            top: 80px;
+            left: -200px;
+            animation-delay: 5s;
+        }
+        
+        .cloud-three {
+            width: 100px;
+            height: 50px;
+            top: 120px;
+            left: -120px;
+            animation-delay: 10s;
+        }
+        
+        @keyframes cloudFloat {
+            0% { transform: translateX(-200px); }
+            100% { transform: translateX(1000px); }
+        }
+        
+        /* Animated Flower Field */
+        .flower-field {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 40%;
+            background: linear-gradient(to top, #32CD32, #228B22);
+            border-top: 4px solid #006400;
+            overflow: hidden;
+        }
+        
+        /* Daisy Field */
+        .daisy-field {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 10% 20%, white 4px, transparent 4px),
+                radial-gradient(circle at 30% 40%, white 3px, transparent 3px),
+                radial-gradient(circle at 50% 60%, white 4px, transparent 4px),
+                radial-gradient(circle at 70% 30%, white 3px, transparent 3px),
+                radial-gradient(circle at 90% 50%, white 4px, transparent 4px);
+            background-size: 100px 100px;
+            animation: fieldSway 8s infinite ease-in-out;
+        }
+        
+        /* Carnation Field */
+        .carnation-field {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 30%, #ff99aa 5px, transparent 5px),
+                radial-gradient(circle at 40% 60%, #ff99aa 4px, transparent 4px),
+                radial-gradient(circle at 60% 40%, #ff99aa 5px, transparent 5px),
+                radial-gradient(circle at 80% 20%, #ff99aa 4px, transparent 4px),
+                radial-gradient(circle at 95% 70%, #ff99aa 5px, transparent 5px);
+            background-size: 120px 120px;
+            animation: fieldSway 10s infinite ease-in-out reverse;
+            opacity: 0.7;
+        }
+        
+        @keyframes fieldSway {
+            0%, 100% { transform: translateY(0) rotate(0.5deg); }
+            50% { transform: translateY(-5px) rotate(-0.5deg); }
+        }
+        
+        /* Moving Flowers */
+        .moving-flower {
+            position: absolute;
+            font-size: 24px;
+            animation: flowerBob 3s infinite ease-in-out;
+        }
+        
+        .moving-daisy {
+            color: white;
+            text-shadow: 0 0 4px #ffccd5;
+        }
+        
+        .moving-carnation {
+            color: #ff99aa;
+            text-shadow: 0 0 4px #ff6699;
+        }
+        
+        @keyframes flowerBob {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(5deg); }
+        }
+        
+        /* CHARACTERS */
+        .garden-character {
+            position: absolute;
+            bottom: 100px;
+            transition: all 2s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+            z-index: 10;
+        }
+        
+        /* Princess */
+        .princess-detailed {
+            width: 70px;
+            height: 160px;
+            left: -100px;
+        }
+        
+        /* Princess Feet */
+        .princess-feet-detailed {
+            position: absolute;
+            width: 18px;
+            height: 10px;
+            background: #FF1493;
+            bottom: 0;
+            border-radius: 4px 4px 8px 8px;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+        }
+        
+        .princess-foot-left-detailed {
+            left: 15px;
+            transform: rotate(-5deg);
+        }
+        
+        .princess-foot-right-detailed {
+            right: 15px;
+            transform: rotate(5deg);
+        }
+        
+        /* Princess Legs */
+        .princess-leg-detailed {
+            position: absolute;
+            width: 14px;
+            height: 50px;
+            background: linear-gradient(to top, #FF69B4, #FF1493);
+            bottom: 10px;
+            border-radius: 7px 7px 0 0;
+        }
+        
+        .princess-leg-left-detailed {
+            left: 18px;
+            transform: rotate(-2deg);
+        }
+        
+        .princess-leg-right-detailed {
+            right: 18px;
+            transform: rotate(2deg);
+        }
+        
+        .princess-knee {
+            position: absolute;
+            width: 16px;
+            height: 8px;
+            background: #FF1493;
+            border-radius: 4px;
+            bottom: 35px;
+        }
+        
+        .princess-knee-left {
+            left: 17px;
+        }
+        
+        .princess-knee-right {
+            right: 17px;
+        }
+        
+        /* Princess Body */
+        .princess-body-detailed {
+            position: absolute;
+            width: 45px;
+            height: 50px;
+            background: #FFC0CB;
+            left: 12px;
+            bottom: 60px;
+            border-radius: 10px 10px 5px 5px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        .princess-dress-detailed {
+            position: absolute;
+            width: 55px;
+            height: 40px;
+            background: linear-gradient(to bottom, #FF69B4, #FF1493);
+            left: 7px;
+            bottom: 100px;
+            border-radius: 15px 15px 8px 8px;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+        }
+        
+        .princess-waist {
+            position: absolute;
+            width: 40px;
+            height: 10px;
+            background: #FF1493;
+            left: 15px;
+            bottom: 100px;
+            border-radius: 5px;
+            z-index: 1;
+        }
+        
+        /* Princess Hair - Same positioning as prince should have */
+        .princess-hair-detailed {
+            position: absolute;
+            width: 70px;
+            height: 80px;
+            left: 0;
+            bottom: 150px;
+            overflow: hidden;
+            z-index: 2;
+        }
+        
+        .hair-base {
+            position: absolute;
+            width: 100%;
+            height: 40px;
+            background: #8B4513;
+            bottom: 0;
+            border-radius: 35px 35px 20px 20px;
+        }
+        
+        .hair-curls-detailed {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 15px 20px, #A0522D 12px, transparent 12px),
+                radial-gradient(circle at 35px 15px, #A0522D 10px, transparent 10px),
+                radial-gradient(circle at 55px 20px, #A0522D 12px, transparent 12px),
+                radial-gradient(circle at 25px 40px, #A0522D 14px, transparent 14px),
+                radial-gradient(circle at 45px 35px, #A0522D 12px, transparent 12px),
+                radial-gradient(circle at 10px 55px, #A0522D 10px, transparent 10px),
+                radial-gradient(circle at 60px 50px, #A0522D 10px, transparent 10px);
+        }
+        
+        .hair-long-curls {
+            position: absolute;
+            width: 100%;
+            height: 40px;
+            background: 
+                radial-gradient(circle at 20px 10px, #A0522D 8px, transparent 8px),
+                radial-gradient(circle at 50px 15px, #A0522D 10px, transparent 10px),
+                radial-gradient(circle at 35px 5px, #A0522D 7px, transparent 7px);
+            bottom: 40px;
+        }
+        
+        /* Princess Head */
+        .princess-head-detailed {
+            position: absolute;
+            width: 35px;
+            height: 35px;
+            background: #FFDAB9;
+            left: 17px;
+            bottom: 145px;
+            border-radius: 50%;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            z-index: 1;
+        }
+        
+        .princess-face-detailed {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .princess-eye-detailed {
+            position: absolute;
+            width: 6px;
+            height: 8px;
+            background: #000;
+            border-radius: 50%;
+            top: 12px;
+        }
+        
+        .princess-eye-left-detailed {
+            left: 8px;
+        }
+        
+        .princess-eye-right-detailed {
+            right: 8px;
+        }
+        
+        .princess-smile {
+            position: absolute;
+            width: 20px;
+            height: 10px;
+            border: 3px solid transparent;
+            border-bottom: 3px solid #FF1493;
+            border-radius: 0 0 10px 10px;
+            bottom: 6px;
+            left: 7px;
+        }
+        
+        /* Princess Arms - Same positioning as prince should have */
+        .princess-arm-detailed {
+            position: absolute;
+            width: 14px;
+            height: 45px;
+            background: linear-gradient(to bottom, #FFDAB9, #FFC9A9);
+            transition: transform 1s ease;
+            transform-origin: top center;
+            border-radius: 7px;
+            z-index: 2;
+        }
+        
+        .princess-arm-left-detailed {
+            left: 5px;
+            bottom: 105px;
+            transform: rotate(30deg);
+        }
+        
+        .princess-arm-right-detailed {
+            right: 5px;
+            bottom: 105px;
+            transform: rotate(-30deg);
+            opacity: 0;
+        }
+        
+        .princess-hand-detailed {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #FFDAB9;
+            border-radius: 50%;
+            bottom: -5px;
+            left: 2px;
+        }
+        
+        /* Prince - WITH SAME HAIR AND HAND POSITIONING AS PRINCESS */
+        .prince-detailed {
+            width: 70px;
+            height: 160px;
+            right: -100px;
+        }
+        
+        /* Prince Feet */
+        .prince-feet-detailed {
+            position: absolute;
+            width: 18px;
+            height: 10px;
+            background: #111;
+            bottom: 0;
+            border-radius: 4px 4px 8px 8px;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.3);
+        }
+        
+        .prince-foot-left-detailed {
+            left: 15px;
+            transform: rotate(-5deg);
+        }
+        
+        .prince-foot-right-detailed {
+            right: 15px;
+            transform: rotate(5deg);
+        }
+        
+        /* Prince Legs */
+        .prince-leg-detailed {
+            position: absolute;
+            width: 14px;
+            height: 50px;
+            background: linear-gradient(to top, #222, #000);
+            bottom: 10px;
+            border-radius: 7px 7px 0 0;
+            transition: all 1s ease;
+        }
+        
+        .prince-leg-left-detailed {
+            left: 18px;
+            transform: rotate(-2deg);
+        }
+        
+        .prince-leg-right-detailed {
+            right: 18px;
+            transform: rotate(2deg);
+        }
+        
+        .prince-knee {
+            position: absolute;
+            width: 16px;
+            height: 8px;
+            background: #333;
+            border-radius: 4px;
+            bottom: 35px;
+        }
+        
+        .prince-knee-left {
+            left: 17px;
+        }
+        
+        .prince-knee-right {
+            right: 17px;
+        }
+        
+        /* Prince Body */
+        .prince-body-detailed {
+            position: absolute;
+            width: 45px;
+            height: 50px;
+            background: #111;
+            left: 12px;
+            bottom: 60px;
+            border-radius: 10px 10px 5px 5px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+        
+        .prince-shirt-detailed {
+            position: absolute;
+            width: 55px;
+            height: 40px;
+            background: linear-gradient(to bottom, #222, #000);
+            left: 7px;
+            bottom: 100px;
+            border-radius: 15px 15px 8px 8px;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.4);
+        }
+        
+        .prince-belt {
+            position: absolute;
+            width: 40px;
+            height: 8px;
+            background: #333;
+            left: 15px;
+            bottom: 100px;
+            border-radius: 4px;
+            z-index: 1;
+        }
+        
+        /* Prince Head */
+        .prince-head-detailed {
+            position: absolute;
+            width: 35px;
+            height: 35px;
+            background: #FFDAB9;
+            left: 17px;
+            bottom: 145px;
+            border-radius: 50%;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            z-index: 1;
+        }
+        
+        .prince-face-detailed {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .prince-eye-detailed {
+            position: absolute;
+            width: 6px;
+            height: 8px;
+            background: #000;
+            border-radius: 50%;
+            top: 12px;
+        }
+        
+        .prince-eye-left-detailed {
+            left: 8px;
+        }
+        
+        .prince-eye-right-detailed {
+            right: 8px;
+        }
+        
+        .prince-smile {
+            position: absolute;
+            width: 16px;
+            height: 8px;
+            border: 2px solid transparent;
+            border-bottom: 2px solid #FF1493;
+            border-radius: 0 0 8px 8px;
+            bottom: 6px;
+            left: 9px;
+        }
+        
+        /* Prince SIMPLE BOY HAIR - SAME POSITIONING AS PRINCESS HAIR */
+        .prince-hair-detailed {
+            position: absolute;
+            width: 40px;
+            height: 20px;
+            left: 17px;
+            bottom: 165px; /* SAME RELATIVE POSITIONING AS PRINCESS */
+            z-index: 2; /* SAME z-index AS PRINCESS HAIR */
+        }
+        
+        /* Simple, clean boy haircut */
+        .prince-hair-simple {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: #222;
+            border-radius: 10px 10px 5px 5px;
+            box-shadow: 
+                0 3px 6px rgba(0,0,0,0.4),
+                inset 0 -1px 3px rgba(255,255,255,0.1);
+        }
+        
+        /* Add subtle texture for natural look */
+        .prince-hair-texture {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 10px 5px, rgba(100,100,100,0.3) 1px, transparent 1px),
+                radial-gradient(circle at 30px 8px, rgba(100,100,100,0.3) 1px, transparent 1px);
+            border-radius: 10px 10px 5px 5px;
+        }
+        
+        /* Simple hairline for boyish look */
+        .prince-hairline-simple {
+            position: absolute;
+            width: 100%;
+            height: 4px;
+            top: -2px;
+            background: 
+                repeating-linear-gradient(
+                    90deg,
+                    transparent,
+                    transparent 5px,
+                    rgba(50,50,50,0.3) 5px,
+                    rgba(50,50,50,0.3) 7px
+                );
+            border-radius: 2px 2px 0 0;
+        }
+        
+        /* Prince Arms - SAME POSITIONING AS PRINCESS ARMS */
+        .prince-arm-detailed {
+            position: absolute;
+            width: 14px;
+            height: 45px;
+            background: linear-gradient(to bottom, #FFDAB9, #FFC9A9);
+            transition: transform 1s ease;
+            transform-origin: top center;
+            border-radius: 7px;
+            z-index: 2; /* SAME z-index AS PRINCESS ARMS */
+        }
+        
+        .prince-arm-left-detailed {
+            left: 5px;
+            bottom: 105px;
+            transform: rotate(30deg);
+            opacity: 1; /* CHANGED FROM 0 TO 1 */
+        }
+        
+        .prince-arm-right-detailed {
+            right: 5px;
+            bottom: 105px;
+            transform: rotate(-30deg);
+            opacity: 1; /* CHANGED FROM default to 1 */
+        }
+        
+        .prince-hand-detailed {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #FFDAB9;
+            border-radius: 50%;
+            bottom: -5px;
+            left: 2px;
+        }
+        
+        /* Special Flower */
+        .special-flower {
+            position: absolute;
+            width: 40px;
+            height: 60px;
+            opacity: 0;
+            transform: scale(0) rotateY(0deg);
+            transition: all 1s ease;
+            transform-style: preserve-3d;
+            z-index: 15;
+        }
+        
+        .flower-stem-detailed {
+            position: absolute;
+            width: 6px;
+            height: 40px;
+            background: linear-gradient(to top, #32CD32, #228B22);
+            left: 17px;
+            bottom: 0;
+            border-radius: 3px;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.3);
+        }
+        
+        .flower-blossom {
+            position: absolute;
+            width: 36px;
+            height: 36px;
+            left: 2px;
+            bottom: 40px;
+            animation: flowerBloom 3s infinite alternate;
+        }
+        
+        @keyframes flowerBloom {
+            0% { transform: scale(0.95) rotate(0deg); }
+            100% { transform: scale(1.05) rotate(5deg); }
+        }
+        
+        .flower-petal-detailed {
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            background: #FF69B4;
+            border-radius: 50%;
+            box-shadow: 0 3px 6px rgba(255,105,180,0.4);
+        }
+        
+        .petal-1 { left: 10px; top: 0; }
+        .petal-2 { left: 0; top: 10px; }
+        .petal-3 { right: 0; top: 10px; }
+        .petal-4 { left: 10px; bottom: 0; }
+        
+        .flower-center-detailed {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle at 30% 30%, #FFD700, #FFA500);
+            left: 8px;
+            top: 8px;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #FFD700;
+        }
+        
+        /* Garden Hearts */
+        .garden-heart {
+            position: absolute;
+            font-size: 28px;
+            color: #FF1493;
+            opacity: 0;
+            text-shadow: 2px 2px 0 #8B0000, 4px 4px 8px rgba(0,0,0,0.3);
+            animation: gardenHeartFloat 3s ease-out;
+            z-index: 20;
+        }
+        
+        @keyframes gardenHeartFloat {
+            0% { 
+                transform: translateY(0) scale(1) rotateY(0deg); 
+                opacity: 1; 
+            }
+            100% { 
+                transform: translateY(-200px) scale(1.5) rotateY(720deg); 
+                opacity: 0; 
+            }
+        }
+        
+        /* Garden Text Box */
+        .garden-textbox {
+            position: absolute;
+            top: 40px;
+            left: 50%;
+            transform: translateX(-50%) translateZ(20px);
+            background: rgba(0, 0, 0, 0.85);
+            border: 3px solid #FFB6C1;
+            padding: 12px 20px;
+            color: #FFB6C1;
+            font-family: 'Courier New', monospace;
+            font-size: 18px;
+            font-weight: bold;
+            text-align: center;
+            opacity: 0;
+            z-index: 30;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+            border-radius: 10px;
+            transform-style: preserve-3d;
+        }
+        
+        /* Game Controls */
+        .garden-controls {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            justify-content: center;
+        }
+        
+        .garden-btn {
+            background: linear-gradient(to bottom, #8B4513, #A0522D);
+            color: white;
+            border: 3px solid #654321;
+            padding: 12px 30px;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            box-shadow: 0 6px 0 #000;
+            transition: all 0.1s;
+            border-radius: 8px;
+        }
+        
+        .garden-btn:hover {
+            background: linear-gradient(to bottom, #A0522D, #8B4513);
+        }
+        
+        .garden-btn:active {
+            transform: translateY(6px);
+            box-shadow: none;
+        }
+        
+        /* Footer */
+        footer {
+            margin-top: 20px;
+            text-align: center;
+            color: #ff1493;
+            font-size: 1rem;
+            text-shadow: 1px 1px 2px rgba(255, 182, 193, 0.3);
+            background: rgba(255, 255, 255, 0.95);
+            padding: 10px 20px;
+            border-radius: 10px;
+            border: 3px dashed #ffb6c1;
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.2);
+        }
+        
+        /* Responsive design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+                padding: 15px 25px;
+            }
+            
+            h2 {
+                font-size: 1.6rem;
+                padding: 10px 20px;
+            }
+            
+            .question-text {
+                font-size: 1.3rem;
+                padding: 20px;
+            }
+            
+            .buttons-container {
+                flex-direction: column;
+                gap: 20px;
+                min-height: 180px;
+                padding: 15px;
+            }
+            
+            #yesBtn, #noBtn {
+                padding: 12px 30px;
+                font-size: 1.4rem;
+            }
+            
+            .letter-container {
+                padding: 20px;
+            }
+            
+            .garden-scene {
+                height: 400px;
+            }
+            
+            .princess-detailed, .prince-detailed {
+                width: 60px;
+                height: 140px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Daisy and Carnation Background -->
+    <div class="flower-background" id="flowerBackground"></div>
+    
+    <!-- First page with the question -->
+    <div id="page1" class="page">
+        <div>
+            <h1>My Dearest Valentine</h1>
+            <div class="question-text">
+                In a garden of daisies and carnations, where love blooms eternal,<br>
+                I find myself wondering if you would do me the honor...
+            </div>
+            <h2>Will you be my Valentine?</h2>
+            
+            <div class="buttons-container">
+                <button id="yesBtn">Yes, I will!</button>
+                <button id="noBtn">No</button>
+            </div>
+        </div>
+        
+        <footer>
+            With all my heart, forever and always
+        </footer>
+    </div>
+    
+    <!-- Second page with the letter -->
+    <div id="page2" class="page">
+        <div>
+            <h1>A Letter for My Valentine</h1>
+            <div class="letter-instructions">
+                Now that you've made me the happiest person,<br>
+                please read my heartfelt letter to you:
+            </div>
+            
+            <div class="letter-container">
+                <div id="loveLetter">My dearest Valentine,
+
+I thank thee for granting me the honor of being thy Valentine. I would be most honored to have thee as my companion, whenever our schedules permit. 
+
+Thou has entered my life like a white dove, bringing light and love. 
+
+I am but a humble knight, awestruck by thy kindness and all that thou art, truly beyond my words. Our shared moments are irreplaceable. 
+
+When I gaze into thine eyes and beautiful soul, I cannot fathom that thou wouldst choose to be with one such as I. 
+
+This Valentine's Day, I express my deepest affection. Being with thee is the greatest blessing. Though our path may be long and arduous, thou always gives me hope in times of agony. 
+
+Thou art my hope, my love, and my eternal desire.
+
+Forever yours,
+[LLENO JHONLAY B.]</div>
+            </div>
+            
+            <!-- DAISY & CARNATION GARDEN -->
+            <div class="garden-scene" id="gardenScene">
+                <!-- Animated Sky -->
+                <div class="garden-sky">
+                    <div class="animated-sun"></div>
+                    <div class="animated-cloud cloud-one"></div>
+                    <div class="animated-cloud cloud-two"></div>
+                    <div class="animated-cloud cloud-three"></div>
+                </div>
+                
+                <!-- Animated Flower Field -->
+                <div class="flower-field">
+                    <div class="daisy-field"></div>
+                    <div class="carnation-field"></div>
+                </div>
+                
+                <!-- Moving Individual Flowers -->
+                <div id="movingFlowers"></div>
+                
+                <!-- Princess with Detailed Hair -->
+                <div class="garden-character princess-detailed" id="princessDetailed">
+                    <div class="princess-feet-detailed princess-foot-left-detailed"></div>
+                    <div class="princess-feet-detailed princess-foot-right-detailed"></div>
+                    <div class="princess-leg-detailed princess-leg-left-detailed">
+                        <div class="princess-knee princess-knee-left"></div>
+                    </div>
+                    <div class="princess-leg-detailed princess-leg-right-detailed">
+                        <div class="princess-knee princess-knee-right"></div>
+                    </div>
+                    <div class="princess-body-detailed"></div>
+                    <div class="princess-waist"></div>
+                    <div class="princess-dress-detailed"></div>
+                    <div class="princess-head-detailed">
+                        <div class="princess-face-detailed">
+                            <div class="princess-eye-detailed princess-eye-left-detailed"></div>
+                            <div class="princess-eye-detailed princess-eye-right-detailed"></div>
+                            <div class="princess-smile"></div>
+                        </div>
+                    </div>
+                    <div class="princess-hair-detailed">
+                        <div class="hair-base"></div>
+                        <div class="hair-curls-detailed"></div>
+                        <div class="hair-long-curls"></div>
+                    </div>
+                    <div class="princess-arm-detailed princess-arm-left-detailed">
+                        <div class="princess-hand-detailed"></div>
+                    </div>
+                    <div class="princess-arm-detailed princess-arm-right-detailed">
+                        <div class="princess-hand-detailed"></div>
+                    </div>
+                </div>
+                
+                <!-- Prince with SAME HAIR AND HAND POSITIONING AS PRINCESS -->
+                <div class="garden-character prince-detailed" id="princeDetailed">
+                    <div class="prince-feet-detailed prince-foot-left-detailed"></div>
+                    <div class="prince-feet-detailed prince-foot-right-detailed"></div>
+                    <div class="prince-leg-detailed prince-leg-left-detailed">
+                        <div class="prince-knee prince-knee-left"></div>
+                    </div>
+                    <div class="prince-leg-detailed prince-leg-right-detailed">
+                        <div class="prince-knee prince-knee-right"></div>
+                    </div>
+                    <div class="prince-body-detailed"></div>
+                    <div class="prince-belt"></div>
+                    <div class="prince-shirt-detailed"></div>
+                    <div class="prince-head-detailed">
+                        <div class="prince-face-detailed">
+                            <div class="prince-eye-detailed prince-eye-left-detailed"></div>
+                            <div class="prince-eye-detailed prince-eye-right-detailed"></div>
+                            <div class="prince-smile"></div>
+                        </div>
+                    </div>
+                    <!-- SIMPLE BOYISH HAIR - SAME POSITIONING AS PRINCESS -->
+                    <div class="prince-hair-detailed">
+                        <div class="prince-hair-simple"></div>
+                        <div class="prince-hair-texture"></div>
+                        <div class="prince-hairline-simple"></div>
+                    </div>
+                    <!-- ARMS WITH SAME POSITIONING AS PRINCESS -->
+                    <div class="prince-arm-detailed prince-arm-left-detailed">
+                        <div class="prince-hand-detailed"></div>
+                    </div>
+                    <div class="prince-arm-detailed prince-arm-right-detailed">
+                        <div class="prince-hand-detailed"></div>
+                    </div>
+                </div>
+                
+                <!-- Special Flower -->
+                <div class="special-flower" id="specialFlower">
+                    <div class="flower-stem-detailed"></div>
+                    <div class="flower-blossom">
+                        <div class="flower-petal-detailed petal-1"></div>
+                        <div class="flower-petal-detailed petal-2"></div>
+                        <div class="flower-petal-detailed petal-3"></div>
+                        <div class="flower-petal-detailed petal-4"></div>
+                        <div class="flower-center-detailed"></div>
+                    </div>
+                </div>
+                
+                <!-- Text Box -->
+                <div class="garden-textbox" id="gardenText">WILL YOU BE MY VALENTINE?</div>
+            </div>
+            
+            <!-- Garden Controls -->
+            <div class="garden-controls">
+                <button class="garden-btn" onclick="startGardenAnimation()">▶ PLAY ANIMATION</button>
+                <button class="garden-btn" onclick="resetGardenAnimation()">RESET</button>
+                <button class="garden-btn" onclick="createGardenHearts()">HEARTS</button>
+            </div>
+            
+            <button class="back-button" id="backBtn">Back to the Question</button>
+        </div>
+        
+        <footer>
+            Your words will be cherished forever
+        </footer>
+    </div>
+    
+    <script>
+        // Create floating daisies and carnations background
+        function createFlowerBackground() {
+            const bg = document.getElementById('flowerBackground');
+            
+            // Create 40 flowers
+            for(let i = 0; i < 40; i++) {
+                const flower = document.createElement('div');
+                const isDaisy = Math.random() > 0.5;
+                flower.className = isDaisy ? 'daisy-bg' : 'carnation-bg';
+                flower.innerHTML = isDaisy ? '🌸' : '🌺';
+                
+                // Random position
+                flower.style.left = Math.random() * 100 + '%';
+                flower.style.fontSize = (Math.random() * 40 + 30) + 'px';
+                
+                // Random animation
+                const delay = Math.random() * 20;
+                const duration = 20 + Math.random() * 30;
+                flower.style.animationDelay = delay + 's';
+                flower.style.animationDuration = duration + 's';
+                
+                bg.appendChild(flower);
+            }
+        }
+        
+        // Create animated moving flowers in the garden
+        function createMovingFlowers() {
+            const garden = document.getElementById('gardenScene');
+            const movingFlowersContainer = document.getElementById('movingFlowers');
+            
+            // Clear existing flowers
+            movingFlowersContainer.innerHTML = '';
+            
+            // Create 20 moving flowers
+            for(let i = 0; i < 20; i++) {
+                const flower = document.createElement('div');
+                const isDaisy = Math.random() > 0.5;
+                flower.className = `moving-flower ${isDaisy ? 'moving-daisy' : 'moving-carnation'}`;
+                flower.innerHTML = isDaisy ? '🌸' : '🌺';
+                
+                // Random position in the flower field (bottom 40% of scene)
+                const left = Math.random() * 90 + 5;
+                const bottom = Math.random() * 35 + 5;
+                
+                flower.style.left = left + '%';
+                flower.style.bottom = bottom + '%';
+                flower.style.fontSize = (Math.random() * 20 + 16) + 'px';
+                
+                // Random animation delay
+                const delay = Math.random() * 3;
+                flower.style.animationDelay = delay + 's';
+                
+                movingFlowersContainer.appendChild(flower);
+            }
+        }
+        
+        // Move the "No" button
+        const noBtn = document.getElementById('noBtn');
+        const container = document.querySelector('.buttons-container');
+        
+        noBtn.addEventListener('mouseover', function() {
+            moveNoButton();
+        });
+        
+        noBtn.addEventListener('click', function(event) {
+            event.preventDefault();
+            moveNoButton();
+            alert("The 'No' button is just for fun! Please click 'Yes'! 💕");
+        });
+        
+        function moveNoButton() {
+            const containerRect = container.getBoundingClientRect();
+            const btnRect = noBtn.getBoundingClientRect();
+            const maxX = containerRect.width - btnRect.width;
+            const maxY = containerRect.height - btnRect.height;
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+            
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+        
+        // Handle "Yes" button
+        const yesBtn = document.getElementById('yesBtn');
+        const page1 = document.getElementById('page1');
+        const page2 = document.getElementById('page2');
+        
+        yesBtn.addEventListener('click', function() {
+            // Hide page 1, show page 2
+            page1.style.display = 'none';
+            page2.style.display = 'flex';
+            
+            // Create moving flowers
+            createMovingFlowers();
+            
+            // Start the garden animation
+            setTimeout(startGardenAnimation, 500);
+        });
+        
+        // Handle "Back" button
+        const backBtn = document.getElementById('backBtn');
+        
+        backBtn.addEventListener('click', function() {
+            // Hide page 2, show page 1
+            page2.style.display = 'none';
+            page1.style.display = 'flex';
+            
+            // Reset animation
+            resetGardenAnimation();
+        });
+        
+        // GARDEN ANIMATION FUNCTIONS
+        function startGardenAnimation() {
+            const princess = document.getElementById('princessDetailed');
+            const prince = document.getElementById('princeDetailed');
+            const flower = document.getElementById('specialFlower');
+            const textBox = document.getElementById('gardenText');
+            const princeArmRight = document.querySelector('.prince-arm-right-detailed');
+            const princessArmRight = document.querySelector('.princess-arm-right-detailed');
+            const princeLegRight = document.querySelector('.prince-leg-right-detailed');
+            
+            // Reset positions
+            resetGardenAnimation();
+            
+            // Scene 1: Text appears
+            setTimeout(() => {
+                textBox.style.opacity = '1';
+                textBox.textContent = "WILL YOU BE MY VALENTINE?";
+            }, 500);
+            
+            // Scene 2: Characters walk to meet in the middle, facing each other
+            setTimeout(() => {
+                textBox.style.opacity = '0';
+                
+                const sceneWidth = document.getElementById('gardenScene').offsetWidth;
+                const middle = sceneWidth / 2;
+                
+                // Princess walks to left of middle
+                princess.style.left = (middle - 200) + 'px';
+                
+                // Prince walks to right of middle
+                prince.style.right = (sceneWidth - middle - 70) + 'px';
+                
+                // Create walking hearts
+                for(let i = 0; i < 5; i++) {
+                    setTimeout(createGardenHearts, i * 200);
+                }
+            }, 2000);
+            
+            // Scene 3: They meet in the middle, facing each other
+            setTimeout(() => {
+                const sceneWidth = document.getElementById('gardenScene').offsetWidth;
+                const middle = sceneWidth / 2;
+                
+                // They meet with proper spacing
+                princess.style.left = (middle - 150) + 'px';
+                prince.style.right = (sceneWidth - middle - 80) + 'px';
+                
+                // Flower appears in prince's hand
+                flower.style.opacity = '1';
+                flower.style.transform = 'scale(1) rotateY(0deg)';
+                
+                // Position flower at prince's right hand
+                const princeRect = prince.getBoundingClientRect();
+                const sceneRect = document.getElementById('gardenScene').getBoundingClientRect();
+                flower.style.left = (princeRect.left - sceneRect.left - 10) + 'px';
+                flower.style.bottom = '130px';
+                
+                // Prince raises arm to show flower
+                princeArmRight.style.transform = 'rotate(-100deg)';
+                
+                // Text appears
+                textBox.textContent = "FOR YOU, MY PRINCESS";
+                textBox.style.opacity = '1';
+                
+            }, 4000);
+            
+            // Scene 4: Prince kneels on ONE knee
+            setTimeout(() => {
+                textBox.style.opacity = '0';
+                
+                // Only right leg bends for kneeling
+                princeLegRight.style.height = '30px';
+                princeLegRight.style.bottom = '30px';
+                prince.style.bottom = '70px';
+                
+                // Adjust flower position when kneeling
+                const princeRect = prince.getBoundingClientRect();
+                const sceneRect = document.getElementById('gardenScene').getBoundingClientRect();
+                flower.style.left = (princeRect.left - sceneRect.left - 10) + 'px';
+                flower.style.bottom = '100px';
+                
+                // Create hearts around prince
+                for(let i = 0; i < 8; i++) {
+                    setTimeout(() => {
+                        const princeRect = prince.getBoundingClientRect();
+                        const sceneRect = document.getElementById('gardenScene').getBoundingClientRect();
+                        createGardenHeartAt(
+                            princeRect.left - sceneRect.left + 35,
+                            princeRect.top - sceneRect.top + 40
+                        );
+                    }, i * 100);
+                }
+            }, 6000);
+            
+            // Scene 5: Princess accepts flower
+            setTimeout(() => {
+                textBox.textContent = "YES, I WILL!";
+                textBox.style.opacity = '1';
+                
+                // Princess raises arm to accept flower
+                princessArmRight.style.opacity = '1';
+                princessArmRight.style.transform = 'rotate(100deg)';
+                
+                // Move flower to princess's hand
+                const princessRect = princess.getBoundingClientRect();
+                const sceneRect = document.getElementById('gardenScene').getBoundingClientRect();
+                flower.style.left = (princessRect.left - sceneRect.left + 45) + 'px';
+                flower.style.bottom = '150px';
+                
+                // Big heart explosion
+                for(let i = 0; i < 15; i++) {
+                    setTimeout(createGardenHearts, i * 50);
+                }
+            }, 8000);
+            
+            // Scene 6: Prince UNKNEELS and returns to standing position
+            setTimeout(() => {
+                textBox.textContent = "YOU'VE MADE ME SO HAPPY!";
+                
+                // Prince returns to standing position
+                princeLegRight.style.height = '50px';
+                princeLegRight.style.bottom = '10px';
+                prince.style.bottom = '100px';
+                
+                // Prince lowers arm
+                princeArmRight.style.transform = 'rotate(-30deg)';
+                
+                // Create hearts during unkneeling
+                for(let i = 0; i < 6; i++) {
+                    setTimeout(createGardenHearts, i * 150);
+                }
+            }, 10000);
+            
+            // Scene 7: They hug after prince is standing
+            setTimeout(() => {
+                textBox.textContent = "HAPPY VALENTINE'S DAY!";
+                
+                // They move slightly closer for hug
+                princess.style.left = (parseInt(princess.style.left) + 20) + 'px';
+                prince.style.right = (parseInt(prince.style.right) + 20) + 'px';
+                
+                // Hug animation - arms wrap around each other
+                princessArmRight.style.transform = 'rotate(45deg)';
+                princeArmRight.style.transform = 'rotate(-45deg)';
+                
+                // Flower disappears during hug
+                flower.style.opacity = '0';
+                
+                // Create romantic glow
+                const glow = document.createElement('div');
+                glow.style.position = 'absolute';
+                glow.style.width = '300px';
+                glow.style.height = '200px';
+                glow.style.background = 'radial-gradient(ellipse at center, rgba(255,20,147,0.4) 0%, transparent 70%)';
+                glow.style.left = '50%';
+                glow.style.top = '50%';
+                glow.style.transform = 'translate(-50%, -50%)';
+                glow.style.borderRadius = '50%';
+                glow.style.zIndex = '5';
+                glow.style.filter = 'blur(20px)';
+                document.getElementById('gardenScene').appendChild(glow);
+                
+                // Continuous hearts
+                const heartInterval = setInterval(createGardenHearts, 200);
+                
+                // Stop after 10 seconds
+                setTimeout(() => {
+                    clearInterval(heartInterval);
+                }, 10000);
+            }, 12000);
+        }
+        
+        function resetGardenAnimation() {
+            const princess = document.getElementById('princessDetailed');
+            const prince = document.getElementById('princeDetailed');
+            const flower = document.getElementById('specialFlower');
+            const textBox = document.getElementById('gardenText');
+            const princeArmRight = document.querySelector('.prince-arm-right-detailed');
+            const princessArmRight = document.querySelector('.princess-arm-right-detailed');
+            const princeLegRight = document.querySelector('.prince-leg-right-detailed');
+            
+            // Reset all positions and states
+            princess.style.left = '-100px';
+            princess.style.bottom = '100px';
+            princess.style.transform = 'none';
+            
+            prince.style.right = '-100px';
+            prince.style.bottom = '100px';
+            prince.style.transform = 'none';
+            
+            // Reset prince's leg
+            princeLegRight.style.height = '50px';
+            princeLegRight.style.bottom = '10px';
+            
+            flower.style.opacity = '0';
+            flower.style.transform = 'scale(0) rotateY(0deg)';
+            flower.style.left = '';
+            flower.style.bottom = '130px';
+            
+            textBox.style.opacity = '0';
+            textBox.textContent = "WILL YOU BE MY VALENTINE?";
+            
+            // Reset arms
+            princeArmRight.style.transform = 'rotate(-30deg)';
+            princessArmRight.style.opacity = '0';
+            princessArmRight.style.transform = 'rotate(-30deg)';
+            
+            // Remove glow if exists
+            const glow = document.querySelector('#gardenScene > div[style*="radial-gradient"]');
+            if (glow) glow.remove();
+        }
+        
+        function createGardenHearts() {
+            const scene = document.getElementById('gardenScene');
+            createGardenHeartAt(
+                Math.random() * (scene.offsetWidth - 100) + 50,
+                Math.random() * 200 + 100
+            );
+        }
+        
+        function createGardenHeartAt(x, y) {
+            const scene = document.getElementById('gardenScene');
+            const heart = document.createElement('div');
+            heart.className = 'garden-heart';
+            heart.innerHTML = '♥';
+            heart.style.left = x + 'px';
+            heart.style.top = y + 'px';
+            heart.style.fontSize = (Math.random() * 25 + 20) + 'px';
+            
+            scene.appendChild(heart);
+            
+            // Remove after animation
+            setTimeout(() => {
+                if(heart.parentNode) {
+                    heart.parentNode.removeChild(heart);
+                }
+            }, 3000);
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            createFlowerBackground();
+            console.log("Fixed Valentine Game Loaded!");
+        });
+    </script>
+</body>
+</html>
